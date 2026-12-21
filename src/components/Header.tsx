@@ -64,10 +64,11 @@ export default function Header({ currentTab, setTab, onOpenBookingModal }: Heade
   }, [onOpenBookingModal, closeMobileMenu]);
 
   const navItems = [
-    { id: "home", label: "Fleet & Fare" },
-    { id: "tours", label: "Spiritual Tours" },
-    { id: "comparison", label: "Luxury Classes" },
-    { id: "contact", label: "Inquiry & Contact" },
+    { id: "home", label: "Fleet & Fare", href: "/" },
+    { id: "tours", label: "Spiritual Tours", href: "/varanasi-tour-packages" },
+    { id: "comparison", label: "Luxury Classes", href: "/varanasi-taxi-service" },
+    { id: "puja", label: "Pandit Seva", href: "/vedic-puja-seva" },
+    { id: "contact", label: "Inquiry & Contact", href: "/contact" },
   ];
 
   return (
@@ -97,9 +98,13 @@ export default function Header({ currentTab, setTab, onOpenBookingModal }: Heade
         {/* Switch before the 1024px device width is reduced by a scrollbar. */}
         <div className="hidden min-[1000px]:flex items-center gap-6 xl:gap-8">
           {navItems.map((item) => (
-            <button
+            <a
               key={item.id}
-              onClick={() => handleNavClick(item.id)}
+              href={item.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(item.id);
+              }}
               aria-current={currentTab === item.id ? "page" : undefined}
               className={`relative font-sans text-xs font-semibold tracking-widest uppercase transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#c5a880] focus-visible:outline-none rounded-sm py-1 ${
                 currentTab === item.id
@@ -111,17 +116,8 @@ export default function Header({ currentTab, setTab, onOpenBookingModal }: Heade
               {currentTab === item.id && (
                 <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-[#c5a880] transition-all duration-300"></span>
               )}
-            </button>
+            </a>
           ))}
-
-          <a
-            href="https://vedicseva.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-xs font-semibold tracking-widest uppercase text-[#e5c299] hover:text-white transition-colors flex items-center gap-1 border-b border-[#c5a880]/40 pb-0.5"
-          >
-            Pandit Seva ↗
-          </a>
         </div>
 
         {/* Desktop Book Now */}
@@ -207,9 +203,13 @@ export default function Header({ currentTab, setTab, onOpenBookingModal }: Heade
             {navItems.map((item) => {
               const isActive = currentTab === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => handleNavClick(item.id)}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.id);
+                  }}
                   aria-current={isActive ? "page" : undefined}
                   className={`w-full text-left font-sans text-sm sm:text-base font-semibold py-3.5 px-3 rounded-xl transition-all duration-200 min-h-[48px] flex items-center justify-between ${
                     isActive
@@ -230,7 +230,7 @@ export default function Header({ currentTab, setTab, onOpenBookingModal }: Heade
                       Current
                     </span>
                   )}
-                </button>
+                </a>
               );
             })}
           </div>

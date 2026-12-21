@@ -1,7 +1,12 @@
 import React from "react";
 import { Sparkles, ExternalLink, MessageCircle, CheckCircle2 } from "lucide-react";
 
-export default function VedicPujaSection() {
+interface VedicPujaSectionProps {
+  headingAs?: "h1" | "h2";
+}
+
+export default function VedicPujaSection({ headingAs = "h2" }: VedicPujaSectionProps) {
+  const HeadingTag = headingAs;
   const services = [
     "Kashi Rudrabhishek & Mahadev Special Archana",
     "Dashashwamedh Ghat Ganga Aarti & VIP Sankalp",
@@ -29,9 +34,9 @@ export default function VedicPujaSection() {
               Sacred Rituals
             </div>
 
-            <h2 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-[#f4eee4] tracking-tight leading-snug sm:leading-tight">
+            <HeadingTag className="font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-[#f4eee4] tracking-tight leading-snug sm:leading-tight">
               Pandit &amp; Vedic Puja Seva
-            </h2>
+            </HeadingTag>
 
             <p className="text-xs sm:text-sm text-[#c7c1b8] leading-relaxed">
               In association with{" "}

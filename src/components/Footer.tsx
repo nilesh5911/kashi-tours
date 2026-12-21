@@ -40,33 +40,33 @@ export default function Footer({ onNavTab }: FooterProps) {
           </h4>
           <ul className="space-y-3 text-xs">
             <li>
-              <button onClick={() => onNavTab("home")} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
+              <a href="/" onClick={(e) => { e.preventDefault(); onNavTab("home"); }} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
                 <span className="w-1.5 h-px bg-[#c5a880] opacity-0 group-hover:opacity-100 transition-opacity"></span> Fleet &amp; Fare
-              </button>
+              </a>
             </li>
             <li>
-              <button onClick={() => onNavTab("tours")} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
+              <a href="/varanasi-tour-packages" onClick={(e) => { e.preventDefault(); onNavTab("tours"); }} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
                 <span className="w-1.5 h-px bg-[#c5a880] opacity-0 group-hover:opacity-100 transition-opacity"></span> Spiritual Tours
-              </button>
+              </a>
             </li>
             <li>
-              <button onClick={() => onNavTab("comparison")} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
+              <a href="/varanasi-taxi-service" onClick={(e) => { e.preventDefault(); onNavTab("comparison"); }} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
                 <span className="w-1.5 h-px bg-[#c5a880] opacity-0 group-hover:opacity-100 transition-opacity"></span> Compare Vehicles
-              </button>
+              </a>
             </li>
             <li>
-              <button onClick={() => onNavTab("contact")} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
+              <a href="/vedic-puja-seva" onClick={(e) => { e.preventDefault(); onNavTab("puja"); }} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
+                <span className="w-1.5 h-px bg-[#c5a880] opacity-0 group-hover:opacity-100 transition-opacity"></span> Pandit &amp; Puja Seva
+              </a>
+            </li>
+            <li>
+              <a href="/cost-estimator" onClick={(e) => { e.preventDefault(); onNavTab("cost-estimator"); }} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
+                <span className="w-1.5 h-px bg-[#c5a880] opacity-0 group-hover:opacity-100 transition-opacity"></span> Trip Cost Estimator
+              </a>
+            </li>
+            <li>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); onNavTab("contact"); }} className="text-[#c7c1b8] hover:text-[#f4eee4] transition-colors cursor-pointer flex items-center gap-2 group">
                 <span className="w-1.5 h-px bg-[#c5a880] opacity-0 group-hover:opacity-100 transition-opacity"></span> Contact &amp; Inquiry
-              </button>
-            </li>
-            <li>
-              <a 
-                href="https://vedicseva.vercel.app/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-[#e5c299] hover:text-white transition-colors flex items-center gap-2 group font-medium"
-              >
-                <span className="w-1.5 h-px bg-[#c5a880] opacity-0 group-hover:opacity-100 transition-opacity"></span> Book Pandit Seva (VedicSeva) ↗
               </a>
             </li>
           </ul>

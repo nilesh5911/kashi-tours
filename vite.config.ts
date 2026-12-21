@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
     plugins: [react(), tailwindcss()],
     resolve: {
@@ -15,15 +15,17 @@ export default defineConfig(() => {
       target: 'es2022',
       cssCodeSplit: true,
       minify: 'esbuild' as const,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            'vendor-react': ['react', 'react-dom'],
-            'vendor-motion': ['motion'],
-            'vendor-icons': ['lucide-react'],
+      rollupOptions: isSsrBuild
+        ? {}
+        : {
+            output: {
+              manualChunks: {
+                'vendor-react': ['react', 'react-dom'],
+                'vendor-motion': ['motion'],
+                'vendor-icons': ['lucide-react'],
+              },
+            },
           },
-        },
-      },
       chunkSizeWarningLimit: 600,
     },
     server: {
